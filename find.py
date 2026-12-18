@@ -24,5 +24,3 @@ with wikidot.Client(username=USERNAME, password=PASSWORD) as client:
                     print(f"FOUND: {page.fullname}")
             except Exception as e:
                 print(f"Error on {page.fullname}: {e}")
-
-            print(f"\nTotal pages referencing '{keyword}': {len(matches)}")
