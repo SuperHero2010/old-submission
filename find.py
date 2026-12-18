@@ -12,7 +12,7 @@ with wikidot.Client(username=USERNAME, password=PASSWORD) as client:
 
     all_pages = site.pages.search()
 
-    keywords = ["N-1", "N+1"]
+    keywords = ["N\-1", "N\+1"]
 
     for page in all_pages:
         for keyword in keywords:
