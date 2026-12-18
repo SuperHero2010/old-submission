@@ -12,16 +12,17 @@ with wikidot.Client(username=USERNAME, password=PASSWORD) as client:
 
     all_pages = site.pages.search()
 
-    keyword = "Statement"
-    matches = []
+    keywords = ["N-1", "N+1"]
 
     for page in all_pages:
-        try:
-            source_text = page.source.wiki_text
-            if keyword.lower() in source_text.lower():
-                matches.append(page.fullname)
-                print(f"FOUND: {page.fullname}")
-        except Exception as e:
-            print(f"Error on {page.fullname}: {e}")
+        for keyword in keywords:
+            matches = []
+            try:
+                source_text = page.source.wiki_text
+                if keyword.lower() in source_text.lower():
+                    matches.append(page.fullname)
+                    print(f"FOUND: {page.fullname}")
+            except Exception as e:
+                print(f"Error on {page.fullname}: {e}")
 
-    print(f"\nTotal pages referencing '{keyword}': {len(matches)}")
+        print(f"\nTotal pages referencing '{keyword}': {len(matches)}")
