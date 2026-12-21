@@ -8,7 +8,7 @@ PASSWORD = os.environ.get("WIKIDOT_PASSWORD")
 if not USERNAME or not PASSWORD:
     raise Exception("Missing credentials.")
 
-KEYWORDS = ["N-1", "N+1"]
+KEYWORDS = ["1 day", "a day", "one day"]
 
 PATTERNS = [re.compile(re.escape(k), re.IGNORECASE) for k in KEYWORDS]
 
