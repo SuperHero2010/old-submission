@@ -6,15 +6,13 @@ USERNAME = os.environ.get('WIKIDOT_USERNAME')
 PASSWORD = os.environ.get('WIKIDOT_PASSWORD')
 
 if not USERNAME or not PASSWORD:
-    print("Error: Missing credentials.")
-    exit(1)
+    raise Exception("Missing Wikidot credentials in environment variables.")
 
 with wikidot.Client(username=USERNAME, password=PASSWORD) as client:
     site = client.site.get('outrooms-wiki')
-
     pages = site.pages.search(category='submission')
 
-    one_day_ago = datetime.now() - timedelta(days=1)
+    three_days_ago = datetime.now() - timedelta(days=3)
 
     for page in pages:
         try:
@@ -22,7 +20,7 @@ with wikidot.Client(username=USERNAME, password=PASSWORD) as client:
                 print(f"Skipping template page: {page.fullname}")
                 continue
 
-            if page.created_at < one_day_ago:
+            if page.created_at < three_days_ago:
                 print(f"Deleting old submission: {page.fullname} (Created: {page.created_at})")
                 page.destroy()
             else:
